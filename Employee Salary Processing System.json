@@ -1,0 +1,321 @@
+{
+  "name": "Employee Salary Processing System",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -144
+      ],
+      "id": "b04301d6-3f1f-4cc3-bbca-9b03dc3c6ade",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "240a6e2f-1bdc-40d6-911d-d4f541891039",
+              "name": "employess",
+              "value": "[   {     \"name\": \"John\",     \"department\": \"IT\",     \"salary\": 75000   },   {     \"name\": \"Alice\",     \"department\": \"HR\",     \"salary\": 42000   },   {     \"name\": \"Bob\",     \"department\": \"Sales\",     \"salary\": 65000   },   {     \"name\": \"Emma\",     \"department\": \"Finance\",     \"salary\": 58000   },   {     \"name\": \"David\",     \"department\": \"IT\",     \"salary\": 38000   } ]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        -144
+      ],
+      "id": "2f60a3f1-8777-45c8-9b58-4cf58f419f4f",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "employess",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "8fc76c3e-e9e2-4732-8b6c-2f5b86162a94",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d332b08d-c125-465b-86a0-d512063405a8",
+              "leftValue": "={{ $json.salary }}",
+              "rightValue": 50000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        -144
+      ],
+      "id": "9cdda01a-eaa3-4a50-9d66-200c287936b5",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bd68b13a-b810-44c0-8942-4485ac92ace5",
+              "name": "bonus",
+              "value": "={{ $json.salary * 0.20 }}",
+              "type": "string"
+            },
+            {
+              "id": "ea2d5aa0-cca1-47f2-9be8-0b6b0c4c4a21",
+              "name": "tax",
+              "value": "={{ $json.salary * 0.10 }}",
+              "type": "string"
+            },
+            {
+              "id": "84f70adf-15f8-4a09-88c5-924c8e05172d",
+              "name": "netSalary",
+              "value": "={{ $json.salary + ($json.salary * 0.20) - ($json.salary * 0.10) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        896,
+        -240
+      ],
+      "id": "0f785980-9525-4493-8d79-5006f6005a17",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bd68b13a-b810-44c0-8942-4485ac92ace5",
+              "name": "bonus",
+              "value": "={{ $json.salary * 0.10 }}",
+              "type": "string"
+            },
+            {
+              "id": "ea2d5aa0-cca1-47f2-9be8-0b6b0c4c4a21",
+              "name": "tax",
+              "value": "={{ $json.salary * 0.05 }}",
+              "type": "string"
+            },
+            {
+              "id": "84f70adf-15f8-4a09-88c5-924c8e05172d",
+              "name": "netSalary",
+              "value": "={{ $json.salary + ($json.salary * 0.10) - ($json.salary * 0.05) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        896,
+        -48
+      ],
+      "id": "5f74cdff-10cc-416f-a4a6-e74ee400e52f",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1120,
+        -144
+      ],
+      "id": "1e746bb1-acc7-47b1-8a66-9a82c8a72b66",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "netSalary",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        -144
+      ],
+      "id": "65e52e76-ec26-4f35-b796-1489613bdf12",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "employess",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        -144
+      ],
+      "id": "231c49db-5c70-4b7e-854c-b8e27a4581b7",
+      "name": "Aggregate"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2aaedd9c-df85-4b61-a57b-87ab913a3653",
+  "meta": {
+    "instanceId": "7f62a3a135dccbdc8bd7fbfe3118c6fc7fe1ae4a7065ef8197cd3fecfdfb3d1e"
+  },
+  "nodeGroups": [],
+  "id": "5czzA88tPZ90qvxk",
+  "tags": []
+}
